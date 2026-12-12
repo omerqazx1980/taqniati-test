@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f2">
+  <meta name="description" content="تقنيتي — شورتات سريعة عن أدوات الذكاء الاصطناعي والعروض المجانية.">
+  <title>تقنيتي — التقنية في دقيقة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #171923;
+      --muted: #70717d;
+      --paper: #f6f5f2;
+      --purple: #6b55e8;
+      --line: rgba(26, 28, 38, .1);
+      font-family: "Alexandria", "Noto Sans Arabic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: inherit;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    header { height: 92px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 800; letter-spacing: -.7px; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; color: white; background: var(--ink); }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .top-note { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .status-dot { width: 7px; height: 7px; background: #64b982; border-radius: 50%; box-shadow: 0 0 0 4px rgba(100,185,130,.13); }
+    .hero { position: relative; overflow: hidden; min-height: 390px; padding: 66px 72px 58px; border: 1px solid rgba(31,32,43,.07); border-radius: 28px; background: #fff; }
+    .hero::after { content: ""; position: absolute; width: 390px; height: 390px; border-radius: 50%; left: -100px; top: -150px; background: radial-gradient(circle at 42% 52%, rgba(181,166,255,.55), rgba(233,228,255,.38) 46%, rgba(255,255,255,0) 72%); pointer-events: none; }
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid #e8e4fa; border-radius: 999px; background: #faf9ff; color: #6552ce; font-size: 11px; font-weight: 600; }
+    .eyebrow svg { width: 14px; height: 14px; }
+    h1 { margin: 23px 0 14px; font-size: clamp(42px, 6vw, 70px); line-height: 1.18; letter-spacing: -3.2px; font-weight: 800; }
+    h1 span { color: var(--purple); }
+    .hero p { max-width: 555px; margin: 0; color: var(--muted); font-size: 15px; line-height: 2.1; font-weight: 400; }
+    .hero-bottom { display: flex; align-items: center; gap: 15px; margin-top: 30px; color: #767785; font-size: 11px; font-weight: 500; }
+    .avatar-stack { display: flex; direction: ltr; }
+    .avatar-stack i { display: block; width: 27px; height: 27px; margin-left: -7px; border: 2px solid white; border-radius: 50%; background: linear-gradient(135deg,#d8cdfc,#8974f4); }
+    .avatar-stack i:nth-child(2) { background: linear-gradient(135deg,#c8f2df,#59ba9b); }
+    .avatar-stack i:nth-child(3) { background: linear-gradient(135deg,#ffe4bb,#f09c67); }
+    .hero-art { position: absolute; z-index: 0; left: 67px; top: 84px; width: 205px; height: 205px; transform: rotate(-8deg); }
+    .art-card { position: absolute; inset: 18px 22px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.8); border-radius: 34px; background: linear-gradient(145deg,#8c78f6,#5740d3); box-shadow: 0 22px 50px rgba(91,68,207,.25); }
+    .art-card::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(255,255,255,.22); border-radius: 26px; }
+    .play-button { width: 67px; height: 67px; display: grid; place-items: center; padding-right: 4px; border-radius: 50%; background: rgba(255,255,255,.19); border: 1px solid rgba(255,255,255,.45); color: white; backdrop-filter: blur(8px); }
+    .play-button svg { width: 25px; height: 25px; }
+    .spark { position: absolute; color: #f4cf71; }
+    .spark.one { top: 2px; right: 6px; font-size: 25px; }
+    .spark.two { bottom: 1px; left: 2px; font-size: 20px; color: #a7e8d0; }
+    .float-tag { position: absolute; z-index: 2; display: flex; align-items: center; gap: 7px; padding: 9px 13px; border-radius: 12px; background: white; box-shadow: 0 10px 24px rgba(24,22,44,.12); font-size: 10px; font-weight: 600; white-space: nowrap; }
+    .float-tag svg { width: 17px; height: 17px; color: var(--purple); }
+    .tag-ai { top: 44px; left: 1px; }
+    .tag-free { bottom: 36px; right: -14px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; margin: 60px 0 22px; }
+    .section-heading h2 { margin: 0; font-size: 23px; letter-spacing: -.8px; font-weight: 700; }
+    .section-heading p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .section-count { color: #92929b; font-size: 11px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; padding-bottom: 62px; }
+    .card { position: relative; min-height: 245px; overflow: hidden; display: flex; flex-direction: column; padding: 23px 23px 20px; border: 1px solid var(--line); border-radius: 20px; background: #fff; transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(27,25,48,.08); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+    .icon-box { width: 47px; height: 47px; display: grid; place-items: center; border-radius: 15px; }
+    .icon-box svg { width: 23px; height: 23px; }
+    .card-video .icon-box { background: #f0edff; color: #7058e8; }
+    .card-deals .icon-box { background: #e8f7ef; color: #36a979; }
+    .card-x .icon-box { background: #edf0f3; color: #16191e; }
+    .card-label { padding: 6px 9px; border-radius: 7px; font-size: 9px; font-weight: 600; }
+    .card-video .card-label { color: #6a54d9; background: #f6f4ff; }
+    .card-deals .card-label { color: #278b61; background: #effaf4; }
+    .card-x .card-label { color: #525661; background: #f4f5f6; }
+    .card h3 { margin: 19px 0 7px; font-size: 16px; font-weight: 700; letter-spacing: -.35px; }
+    .card p { margin: 0 0 21px; color: var(--muted); font-size: 11px; line-height: 1.9; }
+    .card-action { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(26,28,38,.07); font-size: 11px; font-weight: 600; }
+    .action-arrow { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; transition: transform .2s ease; }
+    .card:hover .action-arrow { transform: translateX(-3px); }
+    .card-video .action-arrow { background: #f1eeff; color: #7058e8; }
+    .card-deals .action-arrow { background: #eaf8f0; color: #36a979; }
+    .card-x .action-arrow { background: #eff0f2; color: #20232a; }
+    .action-arrow svg { width: 15px; height: 15px; }
+    footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 0 30px; border-top: 1px solid var(--line); color: #85858e; font-size: 10px; }
+    .footer-brand { color: #3a3b45; font-weight: 700; }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 32px, 560px); }
+      header { height: 75px; }
+      .brand { font-size: 17px; }
+      .top-note { font-size: 10px; }
+      .hero { min-height: 410px; padding: 36px 27px; border-radius: 23px; }
+      .hero-content { max-width: 100%; }
+      .hero::after { left: -100px; top: 70px; }
+      h1 { max-width: 420px; margin-top: 20px; font-size: clamp(41px, 10vw, 58px); letter-spacing: -2px; }
+      .hero p { max-width: 400px; font-size: 13px; }
+      .hero-art { width: 145px; height: 145px; top: auto; bottom: -8px; left: 9px; opacity: .88; }
+      .art-card { inset: 15px; border-radius: 27px; }
+      .art-card::before { border-radius: 20px; }
+      .play-button { width: 53px; height: 53px; }
+      .play-button svg { width: 20px; }
+      .tag-ai { top: 20px; left: -5px; }
+      .tag-free { bottom: 14px; right: -14px; }
+      .hero-bottom { margin-top: 22px; }
+      .section-heading { margin-top: 42px; }
+      .cards { grid-template-columns: 1fr; gap: 12px; padding-bottom: 40px; }
+      .card { min-height: 213px; padding: 20px; }
+      .card h3 { margin-top: 15px; }
+    }
+    @media (max-width: 390px) {
+      .hero { padding-inline: 21px; }
+      .top-note { gap: 7px; font-size: 9px; }
+      .hero-art { left: -1px; opacity: .7; }
+      h1 { font-size: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="#" aria-label="تقنيتي، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2 5.7 13h5.1L10 22l8.3-12h-5.2L13.2 2Z" fill="currentColor"/></svg></span>
+        <span>تقنيتي</span>
+      </a>
+      <span class="top-note"><span class="status-dot" aria-hidden="true"></span> محتوى تقني، بلا تعقيد</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" fill="currentColor"/></svg> التقنية على السريع</span>
+          <h1 id="hero-title">اكتشف التقنية<br><span>بطريقتك.</span></h1>
+          <p>شورتات خفيفة تعرّفك على أدوات الذكاء الاصطناعي، وتدلّك على أفضل العروض المجانية — كل جديد ومفيد، في دقيقة.</p>
+          <div class="hero-bottom">
+            <span class="avatar-stack" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>أفكار وأدوات تستحق التجربة</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="spark one">✳</span><span class="spark two">✦</span>
+          <div class="art-card"><span class="play-button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2c-.7.4-1.6-.1-1.6-.9V5.8Z"/></svg></span></div>
+          <span class="float-tag tag-ai"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/></svg> ذكاء اصطناعي</span>
+          <span class="float-tag tag-free"><svg viewBox="0 0 24 24" fill="none"><path d="M20 12.5 12.5 20a2.1 2.1 0 0 1-3 0L3 13.5V4h9.5l7.5 7.5a.7.7 0 0 1 0 1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/></svg> فرص مجانية</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="discover-title">
+        <div class="section-heading">
+          <div><h2 id="discover-title">وش تبي تكتشف؟</h2><p>اختر وجهتك وابدأ التصفح</p></div>
+          <span class="section-count">01 — 03</span>
+        </div>
+        <div class="cards">
+          <article class="card card-video">
+            <div class="card-top"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m16 10 5-3v10l-5-3v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="card-label">دقيقة من وقتك</span></div>
+            <h3>أحدث الشورتات</h3><p>جديد الأدوات والحيل التقنية بمقاطع سريعة ومباشرة.</p>
+            <a class="card-action" href="#"><span>شاهد المقاطع</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-deals">
+            <div class="card-top"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12.5 12.5 20a2.1 2.1 0 0 1-3 0L3 13.5V4h9.5l7.5 7.5a.7.7 0 0 1 0 1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.2" fill="currentColor"/><path d="m10 14 4-4m-3.5.5h.01m3 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="card-label">وفّر بذكاء</span></div>
+            <h3>العروض المجانية</h3><p>اكتشف أدوات واشتراكات مجانية تستاهل تضيفها لقائمتك.</p>
+            <a class="card-action" href="#"><span>تصفّح العروض</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+          <article class="card card-x">
+            <div class="card-top"><span class="icon-box"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.8 5.8 22H2.6l7.3-8.4L2.1 2h6.5l4.4 6.6L18.9 2Zm-1.1 18h1.7L7.5 3.9H5.7L17.8 20Z"/></svg></span><span class="card-label">خلّك قريب</span></div>
+            <h3>تابعنا على X</h3><p>تحديثات سريعة، روابط مفيدة، وكل جديد أول بأول.</p>
+            <a class="card-action" href="#"><span>تابع الحساب</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer><span class="footer-brand">تقنيتي ✳</span><span>محتوى تقني بسيط، وفايدته كبيرة.</span></footer>
+  </div>
+</body>
+</html>
