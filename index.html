@@ -6,6 +6,14 @@
   <meta name="theme-color" content="#f6f5f2">
   <meta name="description" content="تقنيتي — شورتات سريعة عن أدوات الذكاء الاصطناعي والعروض المجانية.">
   <title>تقنيتي — التقنية في دقيقة</title>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('taqniati-theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,7 +25,21 @@
       --paper: #f6f5f2;
       --purple: #6b55e8;
       --line: rgba(26, 28, 38, .1);
+      --surface: #fff;
+      --eyebrow-bg: #faf9ff;
+      --eyebrow-border: #e8e4fa;
       font-family: "Alexandria", "Noto Sans Arabic", sans-serif;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #f2f1fa;
+      --muted: #a9aab8;
+      --paper: #12121a;
+      --purple: #a58fff;
+      --line: rgba(255, 255, 255, .13);
+      --surface: #1c1c29;
+      --eyebrow-bg: #242038;
+      --eyebrow-border: #3a3464;
     }
     * { box-sizing: border-box; }
     body {
@@ -32,21 +54,21 @@
     .page { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
     header { height: 92px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 800; letter-spacing: -.7px; }
-    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; color: white; background: var(--ink); }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; color: var(--paper); background: var(--ink); }
     .brand-mark svg { width: 22px; height: 22px; }
     .top-note { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; font-weight: 500; }
     .status-dot { width: 7px; height: 7px; background: #64b982; border-radius: 50%; box-shadow: 0 0 0 4px rgba(100,185,130,.13); }
-    .hero { position: relative; overflow: hidden; min-height: 390px; padding: 66px 72px 58px; border: 1px solid rgba(31,32,43,.07); border-radius: 28px; background: #fff; }
+    .hero { position: relative; overflow: hidden; min-height: 390px; padding: 66px 72px 58px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); }
     .hero::after { content: ""; position: absolute; width: 390px; height: 390px; border-radius: 50%; left: -100px; top: -150px; background: radial-gradient(circle at 42% 52%, rgba(181,166,255,.55), rgba(233,228,255,.38) 46%, rgba(255,255,255,0) 72%); pointer-events: none; }
     .hero-content { position: relative; z-index: 1; max-width: 680px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid #e8e4fa; border-radius: 999px; background: #faf9ff; color: #6552ce; font-size: 11px; font-weight: 600; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid var(--eyebrow-border); border-radius: 999px; background: var(--eyebrow-bg); color: var(--purple); font-size: 11px; font-weight: 600; }
     .eyebrow svg { width: 14px; height: 14px; }
     h1 { margin: 23px 0 14px; font-size: clamp(42px, 6vw, 70px); line-height: 1.18; letter-spacing: -3.2px; font-weight: 800; }
     h1 span { color: var(--purple); }
     .hero p { max-width: 555px; margin: 0; color: var(--muted); font-size: 15px; line-height: 2.1; font-weight: 400; }
-    .hero-bottom { display: flex; align-items: center; gap: 15px; margin-top: 30px; color: #767785; font-size: 11px; font-weight: 500; }
+    .hero-bottom { display: flex; align-items: center; gap: 15px; margin-top: 30px; color: var(--muted); font-size: 11px; font-weight: 500; }
     .avatar-stack { display: flex; direction: ltr; }
-    .avatar-stack i { display: block; width: 27px; height: 27px; margin-left: -7px; border: 2px solid white; border-radius: 50%; background: linear-gradient(135deg,#d8cdfc,#8974f4); }
+    .avatar-stack i { display: block; width: 27px; height: 27px; margin-left: -7px; border: 2px solid var(--surface); border-radius: 50%; background: linear-gradient(135deg,#d8cdfc,#8974f4); }
     .avatar-stack i:nth-child(2) { background: linear-gradient(135deg,#c8f2df,#59ba9b); }
     .avatar-stack i:nth-child(3) { background: linear-gradient(135deg,#ffe4bb,#f09c67); }
     .hero-art { position: absolute; z-index: 0; left: 67px; top: 84px; width: 205px; height: 205px; transform: rotate(-8deg); }
@@ -57,16 +79,16 @@
     .spark { position: absolute; color: #f4cf71; }
     .spark.one { top: 2px; right: 6px; font-size: 25px; }
     .spark.two { bottom: 1px; left: 2px; font-size: 20px; color: #a7e8d0; }
-    .float-tag { position: absolute; z-index: 2; display: flex; align-items: center; gap: 7px; padding: 9px 13px; border-radius: 12px; background: white; box-shadow: 0 10px 24px rgba(24,22,44,.12); font-size: 10px; font-weight: 600; white-space: nowrap; }
+    .float-tag { position: absolute; z-index: 2; display: flex; align-items: center; gap: 7px; padding: 9px 13px; border-radius: 12px; background: var(--surface); box-shadow: 0 10px 24px rgba(24,22,44,.12); font-size: 10px; font-weight: 600; white-space: nowrap; }
     .float-tag svg { width: 17px; height: 17px; color: var(--purple); }
     .tag-ai { top: 44px; left: 1px; }
     .tag-free { bottom: 36px; right: -14px; }
     .section-heading { display: flex; align-items: end; justify-content: space-between; margin: 60px 0 22px; }
     .section-heading h2 { margin: 0; font-size: 23px; letter-spacing: -.8px; font-weight: 700; }
     .section-heading p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
-    .section-count { color: #92929b; font-size: 11px; }
+    .section-count { color: var(--muted); font-size: 11px; }
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; padding-bottom: 62px; }
-    .card { position: relative; min-height: 245px; overflow: hidden; display: flex; flex-direction: column; padding: 23px 23px 20px; border: 1px solid var(--line); border-radius: 20px; background: #fff; transition: transform .2s ease, box-shadow .2s ease; }
+    .card { position: relative; min-height: 245px; overflow: hidden; display: flex; flex-direction: column; padding: 23px 23px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(27,25,48,.08); }
     .card-top { display: flex; align-items: center; justify-content: space-between; }
     .icon-box { width: 47px; height: 47px; display: grid; place-items: center; border-radius: 15px; }
@@ -80,27 +102,30 @@
     .card-x .card-label { color: #525661; background: #f4f5f6; }
     .card h3 { margin: 19px 0 7px; font-size: 16px; font-weight: 700; letter-spacing: -.35px; }
     .card p { margin: 0 0 21px; color: var(--muted); font-size: 11px; line-height: 1.9; }
-    .card-action { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(26,28,38,.07); font-size: 11px; font-weight: 600; }
+    .card-action { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11px; font-weight: 600; }
     .action-arrow { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; transition: transform .2s ease; }
     .card:hover .action-arrow { transform: translateX(-3px); }
     .card-video .action-arrow { background: #f1eeff; color: #7058e8; }
     .card-deals .action-arrow { background: #eaf8f0; color: #36a979; }
     .card-x .action-arrow { background: #eff0f2; color: #20232a; }
     .action-arrow svg { width: 15px; height: 15px; }
-    footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 0 30px; border-top: 1px solid var(--line); color: #85858e; font-size: 10px; }
-    .footer-brand { color: #3a3b45; font-weight: 700; }
+    footer { display: flex; align-items: center; justify-content: space-between; padding: 20px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+    .footer-brand { color: var(--ink); font-weight: 700; }
     .header-actions { display: inline-flex; align-items: center; gap: 14px; }
-    .share-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+    .share-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
     .share-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(27,25,48,.08); }
     .share-btn:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
     .share-btn svg { width: 15px; height: 15px; color: var(--purple); }
-    .share-toast { position: fixed; bottom: 22px; inset-inline: 0; margin-inline: auto; width: fit-content; max-width: calc(100% - 32px); padding: 11px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 10; }
+    .theme-btn .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-btn .icon-sun { display: block; }
+    html[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+    .share-toast { position: fixed; bottom: 22px; inset-inline: 0; margin-inline: auto; width: fit-content; max-width: calc(100% - 32px); padding: 11px 18px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 600; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 10; }
     .share-toast.show { opacity: 1; transform: none; }
     @media (max-width: 760px) {
       .page { width: min(100% - 32px, 560px); }
       header { height: 75px; }
       .brand { font-size: 17px; }
-      .top-note { font-size: 10px; }
+      .top-note { display: none; }
       .hero { min-height: 410px; padding: 36px 27px; border-radius: 23px; }
       .hero-content { max-width: 100%; }
       .hero::after { left: -100px; top: 70px; }
@@ -137,7 +162,7 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2 5.7 13h5.1L10 22l8.3-12h-5.2L13.2 2Z" fill="currentColor"/></svg></span>
         <span>تقنيتي</span>
       </a>
-      <span class="header-actions"><span class="top-note"><span class="status-dot" aria-hidden="true"></span> محتوى تقني، بلا تعقيد</span><button class="share-btn" type="button" id="share-btn" aria-label="شارك موقع تقنيتي"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 10.8 7-4M8.2 13.2l7 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>شارك الموقع</span></button></span>
+      <span class="header-actions"><span class="top-note"><span class="status-dot" aria-hidden="true"></span> محتوى تقني، بلا تعقيد</span><button class="share-btn theme-btn" type="button" id="theme-btn" aria-pressed="false" aria-label="تفعيل الوضع الليلي"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5m0 14v2.5M2.5 12H5m14 0h2.5M5 5l1.8 1.8m10.4 10.4L19 19M19 5l-1.8 1.8M6.8 17.2 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="theme-label">ليلي</span></button><button class="share-btn" type="button" id="share-btn" aria-label="شارك موقع تقنيتي"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 10.8 7-4M8.2 13.2l7 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>شارك الموقع</span></button></span>
     </header>
 
     <main>
@@ -208,6 +233,26 @@
           show(location.href);
         }
       });
+    })();
+    (function () {
+      var btn = document.getElementById('theme-btn');
+      var label = document.getElementById('theme-label');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      function sync() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        btn.setAttribute('aria-label', dark ? 'تفعيل الوضع النهاري' : 'تفعيل الوضع الليلي');
+        label.textContent = dark ? 'نهاري' : 'ليلي';
+        if (meta) meta.setAttribute('content', dark ? '#12121a' : '#f6f5f2');
+      }
+      btn.addEventListener('click', function () {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (dark) { document.documentElement.removeAttribute('data-theme'); }
+        else { document.documentElement.setAttribute('data-theme', 'dark'); }
+        try { localStorage.setItem('taqniati-theme', dark ? 'light' : 'dark'); } catch (e) {}
+        sync();
+      });
+      sync();
     })();
   </script>
 </body>
