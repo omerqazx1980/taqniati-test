@@ -99,6 +99,8 @@
     .section-heading p { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
     .section-count { color: var(--muted); font-size: 11px; }
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; padding-bottom: 62px; }
+    .cards-main { grid-template-columns: 1fr; padding-bottom: 17px; }
+    .cards-main .card { min-height: 0; }
     .card { position: relative; min-height: 245px; overflow: hidden; display: flex; flex-direction: column; padding: 23px 23px 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(27,25,48,.08); }
     .card-top { display: flex; align-items: center; justify-content: space-between; }
@@ -220,7 +222,7 @@
           <div><h2 id="discover-title">وش تبي تكتشف؟</h2><p>اختر وجهتك وابدأ التصفح</p></div>
           <span class="section-count">01 — 01</span>
         </div>
-        <div class="cards">
+        <div class="cards cards-main">
           <article class="card card-video">
             <div class="card-top"><span class="icon-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m16 10 5-3v10l-5-3v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="card-label">دقيقة من وقتك</span></div>
             <h3>أحدث الشورتات</h3><p>جديد الأدوات والحيل التقنية بمقاطع سريعة ومباشرة.</p>
@@ -229,7 +231,7 @@
         </div>
       </section>
 
-      <section aria-labelledby="skills-title" style="margin-top:60px">
+      <section aria-labelledby="skills-title">
         <!-- قسم مهارات GitHub: لإضافة مهارة جديدة انسخ بطاقة article داخل الشبكة وعدّل الاسم والنبذة والرابط -->
         <details class="skills-box">
           <summary class="skills-summary">
