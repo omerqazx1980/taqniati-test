@@ -120,6 +120,19 @@
     .card-deals .action-arrow { background: #eaf8f0; color: #36a979; }
     .card-x .action-arrow { background: #eff0f2; color: #20232a; }
     .action-arrow svg { width: 15px; height: 15px; }
+    .skills-box { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); overflow: hidden; }
+    .skills-summary { display: flex; align-items: center; gap: 15px; padding: 20px 23px; cursor: pointer; list-style: none; }
+    .skills-summary::-webkit-details-marker { display: none; }
+    .skills-summary .icon-box { background: #edf0f3; color: #16191e; flex: none; }
+    html[data-theme="dark"] .skills-summary .icon-box { background: #2a2a3d; color: #f2f1fa; }
+    .skills-summary-text { flex: 1; }
+    .skills-summary-text h2 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -.5px; }
+    .skills-summary-text p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .skills-chevron { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: #f1eeff; color: #7058e8; transition: transform .2s ease; }
+    .skills-chevron svg { width: 15px; height: 15px; }
+    .skills-box[open] .skills-chevron { transform: rotate(180deg); }
+    .skills-body { padding: 4px 23px 23px; }
+    .skills-body .cards { padding-bottom: 0; }
     .skills-cards { grid-template-columns: repeat(2, 1fr); }
     .skills-cards .card { min-height: 0; }
     .skill-name { direction: ltr; unicode-bidi: embed; }
@@ -222,11 +235,16 @@
         </div>
       </section>
 
-      <section aria-labelledby="skills-title">
-        <div class="section-heading">
-          <div><h2 id="skills-title">مهارات GitHub</h2><p>مهارات وأدوات نستخدمها ونجمعها هنا بروابطها الرسمية</p></div>
-          <span class="section-count">01 — 08</span>
-        </div>
+      <section aria-labelledby="skills-title" style="margin-top:60px">
+        <!-- قسم مهارات GitHub: لإضافة مهارة جديدة انسخ بطاقة article داخل الشبكة وعدّل الاسم والنبذة والرابط -->
+        <details class="skills-box">
+          <summary class="skills-summary">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 1.28.41 1.05.77 2.22 0 1.6-.02 2.89-.02 3.28 0 .32.22.7.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></span>
+            <span class="skills-summary-text"><h2 id="skills-title">مهارات GitHub</h2><p>مهارات وأدوات نستخدمها ونجمعها هنا بروابطها الرسمية — اضغط للفتح</p></span>
+            <span class="section-count">01 — 08</span>
+            <span class="skills-chevron"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+          <div class="skills-body">
         <div class="cards skills-cards">
           <article class="card card-video">
             <h3 class="skill-name">Scrapling</h3><p>كشط ويب متقدم يستخرج البيانات من المواقع حتى المحمية منها، ويتعامل مع الصفحات الديناميكية.<br>يفيدك في جمع الأسعار والمحتوى والبيانات تلقائياً بدل النسخ اليدوي.</p>
@@ -261,6 +279,8 @@
             <a class="card-action" href="https://github.com/jakubkrehel/skills" target="_blank" rel="noopener"><span>افتح في GitHub</span><span class="action-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6 6m-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
           </article>
         </div>
+          </div>
+        </details>
       </section>
     </main>
 
